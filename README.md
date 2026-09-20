@@ -16,6 +16,7 @@ We include ready-to-use templates for every system you study in the course:
 - [How to run HDFS locally with Docker](./resources/hdfs-quickstart/README.md)
 - [How to run Kafka locally with Docker and use the Kafka client](./resources/kafka-quickstart/README.md)
 - [How to run Spark locally with Docker](./resources/sparkrdd-quickstart/README.md)
+- [How to try MapReduce scripts in Google Collab](https://colab.research.google.com/gist/miquelvir/467b361ff2d48a04e3b2376f14f5426e/mapreduce_test_workspace.ipynb)
 
 # Coding guidelines
 
