@@ -4,3 +4,4 @@
 - Albert Hernansanz - [alberthp](https://github.com/alberthp)
 - Brayan González - [iambriangon](https://github.com/iambriangon)
 - Rahul Methari - [Rahulmethari](https://github.com/Rahulmethari)
+- Alexander Joel Vera - [alexVera99](https://github.com/alexVera99)
