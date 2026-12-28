@@ -497,7 +497,7 @@ Body:
     "job_id": "617d9970-9b4c-4025-beb8-16ff03afc8d2",
     "app_name": "word_count",
     "reduce_partition": 1,
-    "intermediate_partitions": ["http://worker1:80/map-output?job_id=617d9970-9b4c-4025-beb8-16ff03afc8d2&map_partition=0&reduce_partition=1", "http://worker2:80/map-output?jobId=617d9970-9b4c-4025-beb8-16ff03afc8d2&map_partition=1&reduce_partition=1", "http://worker2:80/map-output?jobId=617d9970-9b4c-4025-beb8-16ff03afc8d2&map_partition=2&reduce_partition=1"]
+    "intermediate_partitions": ["http://worker1:80/map-output?job_id=617d9970-9b4c-4025-beb8-16ff03afc8d2&map_partition=0&reduce_partition=1", "http://worker2:80/map-output?job_id=617d9970-9b4c-4025-beb8-16ff03afc8d2&map_partition=1&reduce_partition=1", "http://worker2:80/map-output?job_id=617d9970-9b4c-4025-beb8-16ff03afc8d2&map_partition=2&reduce_partition=1"]
 }
 ```
 
