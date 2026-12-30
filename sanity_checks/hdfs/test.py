@@ -6,6 +6,8 @@ import sys
 import hashlib
 import os
 
+from api_check import check_api
+
 SOLUTION_PATH = "./projects/1-hdfs"
 docker_compose_path = f"{SOLUTION_PATH}/docker-compose.yml"
 client_path = f"{SOLUTION_PATH}/client"
@@ -68,6 +70,7 @@ try:
 
     logging.info("Docker compose containers are up and responding to healthcheck")
 
+    check_api(test_file)
 
     try:
         subprocess.run(

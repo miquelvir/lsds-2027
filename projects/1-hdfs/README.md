@@ -217,7 +217,7 @@ Implement the [POST /files](#post-files) endpoint.
 
 **test**
 ```zsh
-curl -X POST "http://localhost:8001/files" --json '{
+curl -X POST "http://localhost:8000/files" --json '{
     "file_name": "myfile.jpg"
 }' -s | jq
 ```
