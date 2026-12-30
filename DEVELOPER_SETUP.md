@@ -72,7 +72,7 @@ Follow this guide to set up your laptop with all the tools you need for the LSDS
 
 - Choose your group in Aula Global.
 
-- Click the [Use this template -> Create a new repository](https://github.com/miquelvir/lsds-2026) button and create a **private** repository with the following name: `lsds-2026-{lab_number}-{group_number}`. For example, `lsds-2026-102-3`.
+- Click the [Use this template -> Create a new repository](https://github.com/miquelvir/lsds-2027) button and create a **private** repository with the following name: `lsds-2027-{lab_number}-{group_number}`. For example, `lsds-2027-102-3`.
 
 - Share the repository with [all teachers](./TEACHER_LIST.md). [Help](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository#inviting-a-collaborator-to-a-personal-repository)
 
