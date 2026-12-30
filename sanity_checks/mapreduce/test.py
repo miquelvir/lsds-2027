@@ -8,6 +8,8 @@ import os
 from collections import Counter
 import re
 
+from api_check import check_api
+
 SOLUTION_PATH = "./projects/2-mapreduce"
 docker_compose_path = f"{SOLUTION_PATH}/docker-compose.yml"
 client_path = f"{SOLUTION_PATH}/client"
@@ -64,6 +66,9 @@ try:
 
     logging.info("Docker compose containers are up and responding to healthcheck")
 
+    logging.info("Waiting 10 seconds, so that the master sees the healthy workers")
+    time.sleep(10)
+    check_api(f"{SOLUTION_PATH}/results")
 
     try:
         subprocess.run(
