@@ -31,7 +31,7 @@ When you have finished the project, follow these steps to submit it for grading:
     
 2. Make sure the basic tests are passing in the `Actions` tab in GitHub
 
-4. Submit a link to the repository in the Aula Global task
+3. Submit a link to the repository in the Aula Global task
 
 # Work breakdown
 
@@ -74,28 +74,28 @@ curl "http://localhost:8005/healthcheck" -s | jq
 ```json
 {
   "status": "up",
-  "broker_id": 1,
-  "leader_broker_id": 1
+  "broker_id": "1",
+  "leader_broker_id": "1"
 }
 {
   "status": "up",
-  "broker_id": 2,
-  "leader_broker_id": 1
+  "broker_id": "2",
+  "leader_broker_id": "1"
 }
 {
   "status": "up",
-  "broker_id": 3,
-  "leader_broker_id": 1
+  "broker_id": "3",
+  "leader_broker_id": "1"
 }
 {
   "status": "up",
-  "broker_id": 4,
-  "leader_broker_id": 1
+  "broker_id": "4",
+  "leader_broker_id": "1"
 }
 {
   "status": "up",
-  "broker_id": 5,
-  "leader_broker_id": 1
+  "broker_id": "5",
+  "leader_broker_id": "1"
 }
 ```
 
@@ -537,13 +537,13 @@ Produced third message
   "records": [
     {
       "offset": 0,
-      "key": "msg2",
-      "payload": "this is my second message!"
+      "key": "msg1",
+      "payload": "this is my new message!"
     },
     {
       "offset": 1,
-      "key": "msg3",
-      "payload": "this is my third message!"
+      "key": "msg2",
+      "payload": "this is my second message!"
     }
   ]
 }
@@ -821,7 +821,7 @@ Implement the [vote request endpoint](#post-kraftv1voterequest).
 
 This endpoint is called by a candidate which is trying to become the leader.
 
-This endpoint should use the `voted_id` and `leader_epoh` from the quorum state, as well as the current epoch and its metadata's log last epoch/offset to determine whether to grant the requested vote.
+This endpoint should use the `voted_id` and `leader_epoch` from the quorum state, as well as the current epoch and its metadata's log last epoch/offset to determine whether to grant the requested vote.
 
 
 <details>
@@ -832,20 +832,20 @@ Make sure that only the first vote in a term/epoch is granted, even if the broke
 **test**
 
 ```zsh
-curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: application-json" -d '{
+curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: application/json" -d '{
     "candidate_epoch": 1,
     "last_offset": 0,
     "last_offset_epoch": -1,
     "candidate_id": "3"
 }' | jq
 # restart broker 1 now
-curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: application-json" -d '{
+curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: application/json" -d '{
     "candidate_epoch": 1,
     "last_offset": 0,
     "last_offset_epoch": -1,
     "candidate_id": "4"
 }' | jq
-curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: application-json" -d '{
+curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: application/json" -d '{
     "candidate_epoch": 2,
     "last_offset": 0,
     "last_offset_epoch": -1,
@@ -861,7 +861,7 @@ curl "http://localhost:8001/kraft/v1/voteRequest" -s -H "Content-Type: applicati
 {
   "granted": false,
   "leader_epoch": 0,
-  "leader_id": -1,
+  "leader_id": -1
 }
 {
   "granted": true
@@ -884,7 +884,7 @@ This endpoint should update the quorum state file to store the new leader.
 **test**
 
 ```zsh
-curl "http://localhost:8001/kraft/v1/beginQuorumEpoch" -s -H "Content-Type: application-json" -d '{
+curl "http://localhost:8001/kraft/v1/beginQuorumEpoch" -s -H "Content-Type: application/json" -d '{
     "leader_epoch": 1,
     "leader_id": "3"
 }' | jq
@@ -1151,7 +1151,7 @@ Retrieve existing topics.
         },
         {
             "topic_name": "othertopic",
-            "partition_count": [
+            "partitions": [
                 {
                     "id": "othertopic-1",
                     "replica_brokers": ["1", "2", "3", "4", "5"]

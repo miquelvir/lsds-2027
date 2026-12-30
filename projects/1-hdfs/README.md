@@ -32,7 +32,7 @@ When you have finished the project, follow these steps to submit it for grading:
     
 2. Make sure the basic tests are passing in the `Actions` tab in GitHub
 
-4. Submit a link to the repository in the Aula Global task
+3. Submit a link to the repository in the Aula Global task
 
 # Work breakdown
 
@@ -424,7 +424,7 @@ For example:
 - Datanode 1 stores the block in its file system.
 - Datanode 1 sends the block to the next datanode in the pipeline: `PUT http://localhost:8002/files/cat.jpg/blocks/0?pipeline=3` 
 - Datanode 2 stores the block in its file system.
-- Datanode 2 sends the block to the next datanode in the pipeline: `PUT http://localhost:8002/files/cat.jpg/blocks/0?pipeline=3` 
+- Datanode 2 sends the block to the next datanode in the pipeline: `PUT http://localhost:8003/files/cat.jpg/blocks/0?pipeline=3`
 - Datanode 3 stores the block in its file system.
 
 > [!TIP]
@@ -880,7 +880,7 @@ When a block is stored in a `datanode` server, the block is persisted to the fil
 
 PUTting a block to `/files/{filename}/blocks/{block_number}` uploads it to the `datanode`. 
 
-For example, to upload the block `0` of a file named `myfile.jpg` in the `datanode` with address `localhost:8081`, the `client` must send a request with the block [attached as a file](https://api4.ai/blog/how-to-post-a-file-via-http-request) to `PUT http://localhost:8081/files/myfile.jpg/blocks/0`.
+For example, to upload the block `0` of a file named `myfile.jpg` in the `datanode` with address `localhost:8001`, the `client` must send a request with the block [attached as a file](https://api4.ai/blog/how-to-post-a-file-via-http-request) to `PUT http://localhost:8001/files/myfile.jpg/blocks/0`.
 
 You can implement write pipelines (^^^) by allowing an additional query parameter: `/files/{filename}/blocks/{block_number}?pipeline=2,3` which specifies which `datanodes` should this block be forwarded to.
 
@@ -888,6 +888,6 @@ You can implement write pipelines (^^^) by allowing an additional query paramete
 
 GETting a block from `/files/{filename}/blocks/{block_number}` downloads it from the `datanode`. 
 
-For example, to download the block `0` of a file named `myfile.jpg` from the `datanode` with address `localhost:8081`, the `client` must send a request to `GET http://localhost:8081/files/myfile.jpg/blocks/0`.
+For example, to download the block `0` of a file named `myfile.jpg` from the `datanode` with address `localhost:8001`, the `client` must send a request to `GET http://localhost:8001/files/myfile.jpg/blocks/0`.
 
 If the block does not exist in the `datanode`, the response must be a 404.

@@ -30,42 +30,42 @@ When you have finished the project, follow these steps to submit it for grading:
     
 2. Make sure the basic tests are passing in the `Actions` tab in GitHub
 
-4. Submit a link to the repository in the Aula Global task
+3. Submit a link to the repository in the Aula Global task
 
 # Work breakdown
 
 ## [3.1] SparkRDD
 
-### [2.1.1] Summing numbers (^)
+### [3.1.1] Summing numbers (^)
 
-Start up a Spark cluster locally using Docker compose: `docker-compose up`.
+Start up a Spark cluster locally using Docker Compose: `docker compose up`.
 
-Run the job with Spark: `docker-compose exec spark-master spark-submit --master spark://spark-master:7077 /opt/bitnami/spark/app/spark_sum.py /opt/bitnami/spark/app/data/numbers1.txt`
+Run the job with Spark: `docker compose exec spark-master spark-submit --master spark://spark-master:7077 /opt/bitnami/spark/app/spark_sum.py /opt/bitnami/spark/app/data/numbers1.txt`
 
 Take a close look at the logs. What was the result of your job?
 
 Now take a look at the Spark History Server (http://localhost:18080/), how many tasks did `spark-sum` app perform?
 
-### [2.1.2] Summing even numbers (^)
+### [3.1.2] Summing even numbers (^)
 
 The file `numbers2.txt` has many lines, each with many numbers.
 
 Create a file `spark_sum_even.py` which computes the sum of all the even numbers.
 
 
-### [2.1.3] Counting people in cities (^^)
+### [3.1.3] Counting people in cities (^^)
 
 The file `people.txt` has many lines, each with `{NAME} {LANGUAGE} {CITY}`.
 
 Create a file `spark_count_people.py` that counts how many people live in each city.
 
-### [2.1.4] Counting bigrams (^^)
+### [3.1.4] Counting bigrams (^^)
 
 The file `cat.txt` has many lines, each with a sentence.
 
 Create a file `spark_count_bigrams.py` that counts how many times each bigram appears.
 
-### [2.1.5] Reverse index (^^^)
+### [3.1.5] Reverse index (^^^)
 
 Find the latest available Wikipedia datasets from [dumps.wikimedia](https://dumps.wikimedia.org/other/enterprise_html/runs/). For example, `https://dumps.wikimedia.org/other/enterprise_html/runs/20250320/enwiki-NS0-20250320-ENTERPRISE-HTML.json.tar.gz` is the latest `enwiki-NS0` dataset at the time of writing.
 
@@ -91,7 +91,7 @@ curl -L https://dumps.wikimedia.org/other/enterprise_html/runs/20250320/enwiki-N
 | head -n 1000 > wikipedia1000.json
 ```
 
-Write a Spark RDD job that creates a reverse index for all the crawled articles. he reverse index must map every word in the abstract of every article, to the list of article (ids) that contain it. Store this as a file. The format must be: `LINE CRLF LINE CRLF LINE CRLF ...`, where each LINE is `WORD SP DOCID SP DOCID SP DOCID SP ... DOCID`. For example:
+Write a Spark RDD job that creates a reverse index for all the crawled articles. The reverse index must map every word in the abstract of every article, to the list of article (ids) that contain it. Store this as a file. The format must be: `LINE CRLF LINE CRLF LINE CRLF ...`, where each LINE is `WORD SP DOCID SP DOCID SP DOCID SP ... DOCID`. For example:
 
 ```
 seven 18847712 76669474 76713187 75388615 1882504 18733291 19220717 3118126 31421710 26323888 52867888 76712306 76711442 48957757

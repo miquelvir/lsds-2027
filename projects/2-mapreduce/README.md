@@ -32,7 +32,7 @@ When you have finished the project, follow these steps to submit it for grading:
     
 2. Make sure the basic tests are passing in the `Actions` tab in GitHub
 
-4. Submit a link to the repository in the Aula Global task
+3. Submit a link to the repository in the Aula Global task
 
 # Work breakdown
 
@@ -204,7 +204,7 @@ The command should use the master API to:
 
 ### [2.2.7] Handling failures (^^^)
 
-Call the `healtcheck` endpoint of `workers` every 30 seconds.
+Call the `healthcheck` endpoint of `workers` every 30 seconds.
 
 If a `worker` does not respond to the `healthcheck`:
 - Don't send any new tasks to that worker until it starts responding to the `/healthcheck`.
