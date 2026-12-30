@@ -6,6 +6,8 @@ import sys
 import os
 import uuid
 
+from api_check import check_api
+
 SOLUTION_PATH = "./projects/4-kafka"
 docker_compose_path = f"{SOLUTION_PATH}/docker-compose.yml"
 client_path = f"{SOLUTION_PATH}/client"
@@ -71,6 +73,8 @@ try:
         raise
 
     time.sleep(10)  # wait a moment for brokers to elect a leader
+
+    check_api()
 
     # use client scripts to create topic, produce and consume
     topic = str(uuid.uuid4()).replace("-", "")
